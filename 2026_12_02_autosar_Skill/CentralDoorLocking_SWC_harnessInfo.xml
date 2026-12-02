@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HarnessInformation>
+  <Harness>
+    <P Name="Name">CDL_MIL_Harness</P>
+    <P Name="Description"/>
+    <P Name="CreatedBy">grouleau</P>
+    <P Name="CreatedOn">Tue Dec 01 19:10:50 2026</P>
+    <P Name="ModifiedBy">grouleau</P>
+    <P Name="LastSaved">Tue Dec 01 19:37:20 2026</P>
+    <P Name="Owner">bd</P>
+    <P Name="OwnerType">BD_HARNESS</P>
+    <P Name="OwnerPath">.</P>
+    <P Name="Directory"/>
+    <P Name="FileName">CDL_MIL_Harness.slx</P>
+    <P Name="SavedVersion">26.2</P>
+    <P Name="HarnessUUID">dc0a264a-d0ef-4bc0-9032-ef8ae80c8145</P>
+    <P Name="HarnessConnectionsMap">0,1,2,3,4,5,6|0|0,0,0,0||</P>
+    <P Name="VerificationMode">0</P>
+    <P Name="HarnessOwnerCheckSum">0,0,0,0</P>
+    <P Name="RebuildOnOpen">false</P>
+    <P Name="RebuildModelData">false</P>
+    <P Name="Graphical">false</P>
+    <P Name="DriveFcnCallWithTS">true</P>
+    <P Name="ScheduleInitTermReset">true</P>
+    <P Name="AutoShapeInputs">false</P>
+    <P Name="SLDVCompatible">no</P>
+    <P Name="SynchronizationMode">1</P>
+    <P Name="IsImported">false</P>
+    <P Name="PostRebuildCB"/>
+    <P Name="IsCodeContext">false</P>
+    <P Name="SchedulerBlock">4</P>
+    <P Name="SourceTypeString">Inport</P>
+    <P Name="SinkTypeString">Outport</P>
+    <P Name="CustomSourcePath"/>
+    <P Name="CustomSinkPath"/>
+    <P Name="BlockSIDs">3|43|0|3|49|50|51|0|0|2</P>
+    <P Name="ExistingBuildFolder"/>
+    <P Name="FunctionInterfaceName"/>
+    <P Name="SysArchSUTModel"/>
+  </Harness>
+  <ModelMetadata>
+    <P Name="ModelUUID">d8a4dddc-8ab5-41fc-8b0f-e6dd1315c730</P>
+    <P Name="OwnerBDName">CentralDoorLocking_SWC</P>
+  </ModelMetadata>
+</HarnessInformation>

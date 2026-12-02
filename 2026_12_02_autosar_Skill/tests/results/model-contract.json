@@ -1,0 +1,154 @@
+{
+  "Model": "CentralDoorLocking_SWC",
+  "Release": "26.2.0.3476561 (R2026b) Update 3",
+  "Receivers": [
+    "/Components/CentralDoorLocking_SWC/Rp_Driving",
+    "/Components/CentralDoorLocking_SWC/Rp_Key_Distance",
+    "/Components/CentralDoorLocking_SWC/Rp_Door_Contact",
+    "/Components/CentralDoorLocking_SWC/Rp_Key_Lock_Btn",
+    "/Components/CentralDoorLocking_SWC/Rp_Key_Unlock_Btn"
+  ],
+  "Senders": [
+    "/Components/CentralDoorLocking_SWC/Pp_Door_Locked"
+  ],
+  "TimingEvents": [
+    "/Components/CentralDoorLocking_SWC/IB_CentralDoorLocking/TE_Runnable_Core",
+    "/Components/CentralDoorLocking_SWC/IB_CentralDoorLocking/TE_Runnable_PKE"
+  ],
+  "DataReceivedEvents": [
+    "/Components/CentralDoorLocking_SWC/IB_CentralDoorLocking/DRE_Runnable_PKE"
+  ],
+  "PKESampleTime": "0.05",
+  "IRV": "Irv_PE_UnlockReq_b",
+  "IRVAccess": "Explicit",
+  "CompiledTypes": {
+    "SID43": {
+      "Inport": [],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID44": {
+      "Inport": [],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID45": {
+      "Inport": [],
+      "Outport": [
+        "single"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID46": {
+      "Inport": [],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID47": {
+      "Inport": [],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID48": {
+      "Inport": [],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID49": {
+      "Inport": [
+        "boolean"
+      ],
+      "Outport": [],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID50": {
+      "Inport": [],
+      "Outport": [
+        "single"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    },
+    "SID55": {
+      "Inport": [
+        "boolean"
+      ],
+      "Outport": [
+        "boolean"
+      ],
+      "Enable": [],
+      "Trigger": [],
+      "State": [],
+      "LConn": [],
+      "RConn": [],
+      "Ifaction": [],
+      "Reset": [],
+      "Event": []
+    }
+  }
+}

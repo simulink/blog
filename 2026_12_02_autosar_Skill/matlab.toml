@@ -1,0 +1,13 @@
+name = "GuyOnSimulinkBlogPost_AUTOSAR_Skill"
+
+[folders]
+test = ["."]
+
+[project]
+startup-files = [
+    "openBlogPost.m",
+]
+
+[simulink]
+cache-folder = "cache"
+codegen-folder = "cache"

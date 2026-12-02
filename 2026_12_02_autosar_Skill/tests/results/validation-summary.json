@@ -1,0 +1,122 @@
+{
+  "Release": "26.2.0.3476561 (R2026b) Update 3",
+  "Timestamp": "01-Dec-2026 20:02:37",
+  "Scenarios": [
+    {
+      "Name": "Startup_and_locked_retention",
+      "Passed": true,
+      "Checks": 44,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Unlocked_retention_20_cycles",
+      "Passed": true,
+      "Checks": 44,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Reinitialize_after_prior_unlocked_run",
+      "Passed": true,
+      "Checks": 18,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Remote_lock_and_freshness",
+      "Passed": true,
+      "Checks": 92,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Both_buttons_and_driving",
+      "Passed": true,
+      "Checks": 20,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Remote_lock_over_held_passive",
+      "Passed": true,
+      "Checks": 15,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Single_threshold_and_no_contact",
+      "Passed": true,
+      "Checks": 39,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Held_contact_distance_crossing",
+      "Passed": true,
+      "Checks": 18,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Driving_consumes_unlock_requests",
+      "Passed": true,
+      "Checks": 20,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "False_payloads",
+      "Passed": true,
+      "Checks": 20,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Exhaustive_64_priority_state_cases",
+      "Passed": true,
+      "Checks": 774,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Ten_message_unlock_FIFO",
+      "Passed": true,
+      "Checks": 52,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Different_queue_backlogs",
+      "Passed": true,
+      "Checks": 52,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase1_at_49ms",
+      "Passed": true,
+      "Checks": 155,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase1_at_50ms",
+      "Passed": true,
+      "Checks": 155,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase1_at_51ms",
+      "Passed": true,
+      "Checks": 155,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase2_at_49ms",
+      "Passed": true,
+      "Checks": 155,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase2_at_50ms",
+      "Passed": true,
+      "Checks": 154,
+      "Diagnostic": ""
+    },
+    {
+      "Name": "Event_phase2_at_51ms",
+      "Passed": true,
+      "Checks": 155,
+      "Diagnostic": ""
+    }
+  ],
+  "Passed": true,
+  "TotalChecks": 2137
+}
