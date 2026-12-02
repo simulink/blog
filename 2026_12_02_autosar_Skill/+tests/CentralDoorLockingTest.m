@@ -1,6 +1,6 @@
 classdef CentralDoorLockingTest < matlab.unittest.TestCase
     %CENTRALDOORLOCKINGTEST Validate the actual AUTOSAR SWC in its MIL harness.
-    %   RESULTS = runtests("CentralDoorLockingTest.m") runs 19 scenarios.
+    %   RESULTS = runtests("+tests/CentralDoorLockingTest.m") runs 19 scenarios.
     %   Run from the workspace root containing CentralDoorLocking_SWC.slx.
     %   Each test saves its traces and scenario under tests/results.
 
@@ -11,7 +11,7 @@ classdef CentralDoorLockingTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function prepareHarness(testCase)
-            rootFolder = fileparts(mfilename('fullpath'));
+            rootFolder = fileparts(fileparts(mfilename('fullpath')));
             testCase.assertEqual(string(pwd), string(rootFolder), ...
                 'Run from the CentralDoorLocking workspace root.');
             testCase.assertTrue(isfile('CentralDoorLocking_SWC.slx'), ...

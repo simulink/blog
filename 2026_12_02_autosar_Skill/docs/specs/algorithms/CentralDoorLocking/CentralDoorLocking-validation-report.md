@@ -17,21 +17,26 @@ Both periodic events have period 0.05 s. The original contact DataReceivedEvent,
 
 Custom Stateflow message producers accept a payload bitmask and a send count. A count of zero sends no message. Each send-count pulse lasts one millisecond; payload bits are sent least-significant-bit first. Explicit depth-10 FIFO Queue blocks model the external receiver queues. The imported receiver charts have UseInternalQueue=false, so their QueueCapacity property alone does not provide the MIL backlog buffer. This matches the importer implementation in [StateflowHelper.m, R2026b](https://sourcegraph.mathworks.com/mw/BR2026bd@bdaf09174762e311537622a7eb345231b25944bd/-/blob/matlab/toolbox/coder/autosar/+autosar/+mm/+mm2sl/StateflowHelper.m?L34-43).
 
-From the workspace root, run:
+With the project open, run from the workspace root:
 
 ```matlab
-results = runCentralDoorLockingValidation;
+suite = matlab.unittest.TestSuite.fromProject(currentProject);
+results = run(suite);
+assertSuccess(results);
 ```
 
 To investigate one scenario:
 
 ```matlab
-results = runCentralDoorLockingValidation("Ten_message_unlock_FIFO");
+suite = matlab.unittest.TestSuite.fromProject(currentProject, ...
+    Name="*Ten_message_unlock_FIFO");
+results = run(suite);
+assertSuccess(results);
 ```
 
-The [test class](../../../../CentralDoorLockingTest.m) inherits from matlab.unittest.TestCase and exposes the 19 scenarios as independent named test methods. It lives in the workspace root to keep MATLAB's automatic test-folder fixture in that folder. It simulates the actual referenced model using SimulationInput and typed external-input Datasets. Framework qualifications inspect DoorLocked, normalized requests, prior state, the core passive snapshot, and the IRV reset. The exhaustive expected results come from the ordered requirements table; the tests do not implement a substitute controller. The reinitialization test explicitly establishes an unlocked preceding run, so it can run alone or in any suite order.
+The [test class](../../../../+tests/CentralDoorLockingTest.m) inherits from matlab.unittest.TestCase and exposes the 19 scenarios as independent named test methods. It lives in the `tests` namespace, with `+tests` registered as a test folder in matlab.toml. TOML projects discover tests through test folders; the `Test` label is retained for classification. The namespace keeps MATLAB's automatic test-folder fixture at the workspace root. The class simulates the actual referenced model using SimulationInput and typed external-input Datasets. Framework qualifications inspect DoorLocked, normalized requests, prior state, the core passive snapshot, and the IRV reset. The exhaustive expected results come from the ordered requirements table; the tests do not implement a substitute controller. The reinitialization test explicitly establishes an unlocked preceding run, so it can run alone or in any suite order.
 
-Run the class directly with `runtests("CentralDoorLockingTest.m")`, or use the [runner](../../../../runCentralDoorLockingValidation.m) as a convenience wrapper that returns matlab.unittest.TestResult objects and calls assertSuccess. Each test saves MAT traces under tests/results. The wrapper also writes the existing JSON summary format; a filtered run replaces the summary with the selected results. Rerun the full wrapper to restore the full summary.
+`run(suite)` returns matlab.unittest.TestResult objects with per-test outcomes and diagnostics. `assertSuccess` throws if any test fails or is incomplete. Each test saves MAT traces under tests/results. To run the class directly, use `runtests("+tests/CentralDoorLockingTest.m")`.
 
 The [PKE feature](../../../../tests/CentralDoorLocking-PKE.feature) is executable with model_test, draft_mode=false and coverage=decision. Its function-call harness is temporary; the integrated harness is persistent.
 
@@ -52,9 +57,9 @@ All **19 integrated scenarios passed**. All **six compiled PKE scenarios passed,
 | Scheduling and IRV contract | Extra PKE events at 49, 50, and 51 ms in both serialization positions; current-cycle output, snapshots, and core resets |
 | Reinitialization | An unlocked simulation stops; a fresh initialized simulation starts locked with false requests/IRV |
 
-See [validation-summary.json](../../../../tests/results/validation-summary.json) and the per-scenario MAT files in that folder. PKE coverage data is under cache/slprj/mbd_agent/test/CentralDoorLocking_SWC/debug.
+See the per-scenario MAT files under [tests/results](../../../../tests/results). PKE coverage data is under cache/slprj/mbd_agent/test/CentralDoorLocking_SWC/debug.
 
-The final MATLAB Code Analyzer check reports no issues for the runner. Stateflow lint and harness connectivity checks pass. The SWC structural checker reports one imported Bus Element connectivity warning for PKE contact; native port handles show that all three PKE data inputs are connected, and compilation/simulation pass.
+The final MATLAB Code Analyzer check reports no issues for the test class. Stateflow lint and harness connectivity checks pass. The SWC structural checker reports one imported Bus Element connectivity warning for PKE contact; native port handles show that all three PKE data inputs are connected, and compilation/simulation pass.
 
 ## Timing interpretation and remaining work
 

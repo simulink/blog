@@ -1,11 +1,16 @@
 name = "GuyOnSimulinkBlogPost_AUTOSAR_Skill"
 
 [folders]
-test = ["."]
+test = ["+tests"]
 
 [project]
 startup-files = [
     "openBlogPost.m",
+]
+
+[project.labels.Classification]
+Test = [
+    "+tests/CentralDoorLockingTest.m",
 ]
 
 [simulink]

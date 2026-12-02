@@ -57,7 +57,7 @@ The requirements do not define negative/NaN/infinite distance handling, key auth
 ## Executed artifacts
 
 - Persistent actual-model harness: [CDL_MIL_Harness.slx](../../../../CDL_MIL_Harness.slx), registered through CentralDoorLocking_SWC_harnessInfo.xml.
-- Integrated scenario runner: [runCentralDoorLockingValidation.m](../../../../runCentralDoorLockingValidation.m). Run from the workspace root; the runner never changes MATLAB's current directory.
+- Integrated test class: [tests.CentralDoorLockingTest](../../../../+tests/CentralDoorLockingTest.m), in the registered `+tests` test folder. With the project open, run `suite = matlab.unittest.TestSuite.fromProject(currentProject); results = run(suite); assertSuccess(results);` from the workspace root; MATLAB's current directory stays there.
 - Compiled PKE tests: [CentralDoorLocking-PKE.feature](../../../../tests/CentralDoorLocking-PKE.feature), executed with model_test and draft_mode=false.
 - Evidence, requirement coverage, and limitations: [validation report](CentralDoorLocking-validation-report.md).
 
