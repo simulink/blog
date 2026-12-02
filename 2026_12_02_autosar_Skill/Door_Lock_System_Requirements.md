@@ -11,7 +11,7 @@ The CDL algorithm shall command the door lock state (`DoorLocked`) to `TRUE` whe
 ---
 
 ### REQ_CDL_003: Passive Entry Unlocking
-The CDL algorithm shall command the door lock state (`DoorLocked`) to `FALSE` when an authorized key is within proximity (`KeyDistance` <= `5.0` meters) and the door handle detects contact (`DoorContact` is `TRUE`).
+The CDL algorithm shall command the door lock state (`DoorLocked`) to `FALSE` when an authorized key is within the configured proximity (`KeyDistance` <= `CDL_KeyProximity_m`) and the door handle detects contact (`DoorContact` is `TRUE`). `CDL_KeyProximity_m` shall be a shared AUTOSAR calibration parameter in meters, with a default value of `5.0`. The boundary is inclusive.
 
 ---
 
@@ -38,7 +38,7 @@ To ensure deterministic execution, the CDL algorithm shall resolve conflicting c
    * If `Driving` is `FALSE`, `KeyUnlockBtn` is `FALSE`, and `KeyLockBtn` is `TRUE`, `DoorLocked` shall be commanded to `TRUE`.
 
 4. **Priority 4: Passive Entry Unlock**
-   * If `Driving` is `FALSE` and no remote buttons are active, but `KeyDistance` <= `5.0` meters AND `DoorContact` is `TRUE`, `DoorLocked` shall be commanded to `FALSE`.
+   * If `Driving` is `FALSE` and no remote buttons are active, but `KeyDistance` <= `CDL_KeyProximity_m` AND `DoorContact` is `TRUE`, `DoorLocked` shall be commanded to `FALSE`.
 
 5. **Priority 5 (Lowest): Latch Previous State**
    * If none of the active lock/unlock triggers in Priorities 1-4 are active, `DoorLocked` shall retain its state from the previous execution cycle.

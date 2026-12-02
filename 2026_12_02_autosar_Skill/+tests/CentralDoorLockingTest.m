@@ -1,12 +1,16 @@
 classdef CentralDoorLockingTest < matlab.unittest.TestCase
     %CENTRALDOORLOCKINGTEST Validate the actual AUTOSAR SWC in its MIL harness.
-    %   RESULTS = runtests("+tests/CentralDoorLockingTest.m") runs 19 scenarios.
+    %   RESULTS = runtests("+tests/CentralDoorLockingTest.m") runs 21 scenarios.
     %   Run from the workspace root containing CentralDoorLocking_SWC.slx.
     %   Each test saves its traces and scenario under tests/results.
 
     properties (Access = private)
         Scenarios
         ResultFolder
+    end
+
+    properties (TestParameter)
+        KeyProximity = struct('ShortRange', single(2), 'LongRange', single(8))
     end
 
     methods (TestClassSetup)
@@ -80,6 +84,13 @@ classdef CentralDoorLockingTest < matlab.unittest.TestCase
             testCase.verifyScenario(scenario);
         end
 
+        function Configurable_key_fob_distance(testCase, KeyProximity)
+            scenario = proximityScenario(KeyProximity, ...
+                sprintf('Configured_key_fob_distance_%gm', KeyProximity));
+            scenario.KeyProximity = KeyProximity;
+            testCase.verifyScenario(scenario);
+        end
+
         function Held_contact_distance_crossing(testCase)
             scenario = testCase.Scenarios.Held_contact_distance_crossing;
             testCase.verifyScenario(scenario);
@@ -148,6 +159,13 @@ classdef CentralDoorLockingTest < matlab.unittest.TestCase
             stopTime = sprintf('%.3f', (size(scenario.Inputs, 1)-1)*0.001);
             simInput = simInput.setModelParameter('StopTime', stopTime, ...
                 'SignalLogging', 'on', 'SignalLoggingName', 'logsout');
+            if ~isempty(scenario.KeyProximity)
+                modelWorkspace = get_param('CentralDoorLocking_SWC', 'ModelWorkspace');
+                parameter = copy(getVariable(modelWorkspace, 'CDL_KeyProximity_m'));
+                parameter.Value = scenario.KeyProximity;
+                simInput = simInput.setVariable('CDL_KeyProximity_m', parameter, ...
+                    'Workspace', 'CentralDoorLocking_SWC');
+            end
             if any(scenario.Inputs(:,9))
                 % Production TimingEvent metadata requires 0.05 s. Aperiodic
                 % MIL dispatch needs an inherited function-call context.
@@ -209,7 +227,8 @@ function scenarios = defineScenarios()
 % Input columns: contact, IsUpdated, distance, driving, lock bits, unlock bits,
 % lock count, unlock count, PKE event phase. Counts are one-ms send pulses.
 scenarios = struct('Name', {}, 'Inputs', {}, 'Times', {}, 'Expected', {}, ...
-    'LockRequests', {}, 'UnlockRequests', {}, 'Passive', {}, 'Previous', {}, 'ResetTimes', {});
+    'LockRequests', {}, 'UnlockRequests', {}, 'Passive', {}, 'Previous', {}, ...
+    'ResetTimes', {}, 'KeyProximity', {});
 
 x = idle(1.05); t = (0:0.05:1.05)';
 scenarios(end+1) = caseOf("Startup_and_locked_retention", x, t, true(size(t)));
@@ -238,20 +257,7 @@ x = sendAt(x, 0.049, 'lock', true);
 scenarios(end+1) = caseOf("Remote_lock_over_held_passive", x, t, [false; true; false; false; false]);
 scenarios(end).Passive = true(5,1);
 
-below = double(single(5)-eps(single(5))); above = double(single(5)+eps(single(5)));
-distances = [below 5 above below 5 above];
-% Each boundary case has its own preceding locked frame, avoiding latching masking.
-x = idle(0.6); t = (0:0.05:0.6)'; expected = true(13,1); passive = false(13,1);
-for k = 1:6
-    prep = (2*k-1)*0.05; frame = 2*k*0.05;
-    x = holdAt(x, prep-0.001, 1, 0);
-    x = sendAt(x, prep-0.001, 'lock', true);
-    x = holdAt(x, frame-0.001, 3, distances(k));
-    x = holdAt(x, frame-0.001, 1, k<=3);
-    passive(2*k+1) = k<=2; expected(2*k+1) = ~(k<=2);
-end
-scenarios(end+1) = caseOf("Single_threshold_and_no_contact", x, t, expected);
-scenarios(end).Passive = passive;
+scenarios(end+1) = proximityScenario(single(5), "Single_threshold_and_no_contact");
 
 x = idle(0.25); t = (0:0.05:0.25)'; x(:,1) = 1;
 x = holdAt(x, 0.049, 3, 5); x = holdAt(x, 0.149, 3, 6);
@@ -353,7 +359,26 @@ end
 function scenario = caseOf(name, x, times, expected)
 scenario = struct('Name',string(name), 'Inputs',x, 'Times',times, ...
     'Expected',logical(expected), 'LockRequests',[], 'UnlockRequests',[], ...
-    'Passive',[], 'Previous',[], 'ResetTimes',times);
+    'Passive',[], 'Previous',[], 'ResetTimes',times, 'KeyProximity',[]);
+end
+
+function scenario = proximityScenario(threshold, name)
+below = double(threshold-eps(threshold));
+above = double(threshold+eps(threshold));
+distances = [below double(threshold) above below double(threshold) above];
+% Relock before each boundary case so state retention cannot mask eligibility.
+x = idle(0.6); t = (0:0.05:0.6)';
+expected = true(13,1); passive = false(13,1);
+for k = 1:6
+    prep = (2*k-1)*0.05; frame = 2*k*0.05;
+    x = holdAt(x, prep-0.001, 1, 0);
+    x = sendAt(x, prep-0.001, 'lock', true);
+    x = holdAt(x, frame-0.001, 3, distances(k));
+    x = holdAt(x, frame-0.001, 1, k<=3);
+    passive(2*k+1) = k<=2; expected(2*k+1) = ~(k<=2);
+end
+scenario = caseOf(name, x, t, expected);
+scenario.Passive = passive;
 end
 
 function dataset = makeDataset(x)

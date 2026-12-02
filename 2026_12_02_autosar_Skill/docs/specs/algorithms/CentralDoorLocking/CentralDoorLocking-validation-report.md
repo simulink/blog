@@ -7,7 +7,7 @@ Validated: 2026-12-01, MATLAB R2026b Update 3.
 
 The priority table, current-condition passive entry, Boolean Unit Delay, and invocation-local button requests form a consistent implementation of REQ_CDL_001–006. The request to implement the plan authorized its one-message-per-queue-per-cycle policy and locked startup assumption. These remain design assumptions derived from the supplier interface rather than additional functional requirements.
 
-The saved [SWC](../../../../CentralDoorLocking_SWC.slx) now computes contact AND single-precision distance <= CDL_KeyProximity_m in PKE. The threshold is single(5.0) in the existing dictionary. Core applies Driving > RemoteUnlock > RemoteLock > PassiveEntry > PreviousState and outputs the result in the current invocation. PreviousDoorLocked starts true. Both queued charts assign false before checking for a message, receive at most one message per invocation, and preserve their imported message interfaces. Core unconditionally resets the mapped eligibility IRV after arbitration.
+The saved [SWC](../../../../CentralDoorLocking_SWC.slx) computes contact AND single-precision distance <= CDL_KeyProximity_m in PKE. The threshold is a `Simulink.Parameter` in the SWC model workspace, defaulting to single(5.0) m, mapped to AUTOSAR `SharedParameter` with `ReadWrite` calibration access. The previous numeric dictionary entry was removed. Core applies Driving > RemoteUnlock > RemoteLock > PassiveEntry > PreviousState and outputs the result in the current invocation. PreviousDoorLocked starts true. Both queued charts assign false before checking for a message, receive at most one message per invocation, and preserve their imported message interfaces. Core unconditionally resets the mapped eligibility IRV after arbitration.
 
 Both periodic events have period 0.05 s. The original contact DataReceivedEvent, runnable symbols, root data ports, explicit/implicit communication mappings, depth-10 button declarations, and explicit IRV mapping remain. The supplier ARXML is preserved. Model validation and diagram update pass.
 
@@ -42,13 +42,15 @@ The [PKE feature](../../../../tests/CentralDoorLocking-PKE.feature) is executabl
 
 ## Results
 
-All **19 integrated scenarios passed**. All **six compiled PKE scenarios passed, with seven assessments**. PKE coverage is **100% execution (3/3) and 100% decision (1/1)**; this is not a claim of whole-component structural coverage.
+All **21 integrated scenarios passed** after the shared-parameter change (0 failed, 0 incomplete; 53.4 seconds). The 19 original scenarios retain the 5 m default. Two new cases override proximity to 2 and 8 m, checking single-precision values below, at, and above each boundary, with and without contact. Each case relocks before evaluating eligibility so state retention cannot mask failures. Overrides copy the parameter before modifying it. The model-workspace value was verified to remain single(5.0) afterward; AUTOSAR validation passes and Code Analyzer reports no issues for the test class.
+
+Earlier component validation passed **six compiled PKE scenarios with seven assessments**, with **100% execution (3/3) and 100% decision (1/1)** coverage. Component coverage was not recollected for this parameter change and is not a whole-component structural coverage claim. See [configuring key-fob distance](../../../KeyFobDistance.md).
 
 | Requirement / contract | Passing evidence |
 |---|---|
 | REQ_CDL_001 retention | Locked startup, 20 idle cycles after unlock, 20 idle cycles after remote lock, prior-state assertions in exhaustive cases |
 | REQ_CDL_002 drive lock | All conflicting inputs in exhaustive cases; driving consumes passive and remote unlock requests |
-| REQ_CDL_003 passive entry | Single values immediately below, at, and above 5 m; no contact; changing distance while IsUpdated stays false |
+| REQ_CDL_003 passive entry | Single values immediately below, at, and above 2, 5, and 8 m; no contact; changing distance while IsUpdated stays false |
 | REQ_CDL_004 remote lock | Remote lock/retention; lock over passive entry; differing queue backlogs |
 | REQ_CDL_005 remote unlock | Remote unlock/retention; true and false payloads; ten-message FIFO |
 | REQ_CDL_006 priority | All 32 input combinations for both preceding states: 64 cases, plus setup cycles and internal-signal checks (774 checks) |

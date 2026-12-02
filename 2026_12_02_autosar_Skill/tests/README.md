@@ -1,5 +1,7 @@
 # Central Door Locking validation
 
+The suite now runs **21 tests**: the 19 original scenarios below, plus parameterized key-fob distance boundaries at 2 and 8 m. These tests override the SWC model-workspace `CDL_KeyProximity_m` using `SimulationInput` and a copied parameter object, preserving the 5 m default. See [configuring key-fob distance](../docs/KeyFobDistance.md).
+
 With the project open, run from the workspace root in MATLAB R2026b with Simulink, Stateflow, AUTOSAR Blockset, and Simulink Test:
 
 ```matlab

@@ -12,7 +12,7 @@ Implement REQ_CDL_001 through REQ_CDL_006 as a deterministic Boolean lock-state 
 | Signal | Existing AUTOSAR port and element | Type | Meaning |
 |---|---|---|---|
 | Driving | Rp_Driving.I_Driving_b | boolean | True requests drive-lock. |
-| KeyDistance | Rp_Key_Distance.I_Key_Distance_m | single | Authorized-key distance in meters; eligibility includes exactly 5.0 m. |
+| KeyDistance | Rp_Key_Distance.I_Key_Distance_m | single | Authorized-key distance in meters; eligibility includes exactly CDL_KeyProximity_m. |
 | DoorContact | Rp_Door_Contact.I_Door_Contact_b | boolean | True indicates handle contact. |
 | KeyLockBtn | Rp_Key_Lock_Btn.I_Key_Lock_Btn_b | queued boolean | A received true message requests remote lock. |
 | KeyUnlockBtn | Rp_Key_Unlock_Btn.I_Key_Unlock_Btn_b | queued boolean | A received true message requests remote unlock. |
@@ -31,10 +31,12 @@ Evaluate the following rows in order and select the first satisfied condition.
 | 1 | Driving | true | 002, 006 |
 | 2 | RemoteUnlockRequest | false | 005, 006 |
 | 3 | RemoteLockRequest | true | 004, 006 |
-| 4 | DoorContact AND KeyDistance <= 5.0 m | false | 003, 006 |
+| 4 | DoorContact AND KeyDistance <= CDL_KeyProximity_m | false | 003, 006 |
 | 5 | Otherwise | Previous DoorLocked | 001, 006 |
 
 The remembered lock state starts true, following the supplier ARXML sender InitValue of 1. The functional requirements do not separately specify startup state. The initial passive-entry IRV and per-invocation remote requests start false.
+
+`CDL_KeyProximity_m` is a single-precision `Simulink.Parameter` in the SWC model workspace, mapped to AUTOSAR `SharedParameter` with `ReadWrite` calibration access. Its default is 5.0 m and its minimum is 0 m. All instances of the component share the calibration. See [configuring key-fob distance](../../../KeyFobDistance.md).
 
 Output decisions occur at the 50 ms core executions. An input available before the cycle's PKE evaluation and core queue reads affects that cycle's output. Later input changes affect the next eligible cycle; actual deployment latency also depends on RTE dispatch and input delivery.
 

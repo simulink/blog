@@ -77,13 +77,13 @@ Core snapshots the eligibility IRV, applies arbitration, and writes false throug
 
 | Name | Value and type | Unit | Source |
 |---|---|---|---|
-| CDL_KeyProximity_m | single(5.0) | m | REQ_CDL_003, REQ_CDL_006 |
+| CDL_KeyProximity_m | Simulink.Parameter, single, default 5.0, minimum 0 | m | REQ_CDL_003, REQ_CDL_006; SWC model workspace |
 | Core and PKE periodic event periods | 0.05 | s | Existing core ARXML period; user-selected periodic PKE evaluation |
 | Lock-state initial condition | true, boolean | none | Supplier output InitValue = 1 |
 | IRV and request initial values | false, boolean | none | Internal absence of a request at startup |
 | Button queue depths | 10 each | messages | Supplier queued receiver ComSpecs |
 
-Store the named threshold in the existing data dictionary. Exposing it as a production calibration is a separate code-interface decision; verification uses the specified 5.0 m value.
+The named threshold lives in the SWC model workspace and is mapped to AUTOSAR `SharedParameter` with `ReadWrite` calibration access. It is not a model argument, so all component instances share its value. The previous numeric dictionary entry was removed to keep a single definition. The Constant block references this parameter and supplies its configured value to the inclusive comparator. Tests cover the 5.0 m default and overrides at 2.0 and 8.0 m. See [configuring key-fob distance](../../../KeyFobDistance.md).
 
 ## API and behavior evidence
 

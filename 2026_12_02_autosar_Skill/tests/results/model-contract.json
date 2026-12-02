@@ -21,6 +21,18 @@
   "PKESampleTime": "0.05",
   "IRV": "Irv_PE_UnlockReq_b",
   "IRVAccess": "Explicit",
+  "KeyFobProximity": {
+    "Name": "CDL_KeyProximity_m",
+    "Source": "CentralDoorLocking_SWC model workspace",
+    "Class": "Simulink.Parameter",
+    "DataType": "single",
+    "DefaultValue": 5,
+    "Min": 0,
+    "Unit": "m",
+    "MappedTo": "SharedParameter",
+    "SwCalibrationAccess": "ReadWrite",
+    "TestedValues": [2, 5, 8]
+  },
   "CompiledTypes": {
     "SID43": {
       "Inport": [],

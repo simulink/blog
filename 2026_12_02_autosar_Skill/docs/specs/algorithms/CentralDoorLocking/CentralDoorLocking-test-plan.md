@@ -1,6 +1,6 @@
 # CentralDoorLocking test plan
 
-Status: Implemented and executed; all 19 integrated MIL scenarios and six PKE component scenarios pass.
+Status: Implemented and executed; all 21 integrated MIL scenarios pass. Earlier component validation passed six PKE scenarios.
 Last updated: 2026-12-01.
 Design: [System](CentralDoorLocking-system.md), [architecture](CentralDoorLocking-architecture.md).
 
@@ -16,9 +16,10 @@ Design: [System](CentralDoorLocking-system.md), [architecture](CentralDoorLockin
 | Remote unlock | Driving false, one true unlock message | False | 005 |
 | Both remote buttons | Receive true from both queues in one cycle | False unless driving | 006 |
 | Remote lock over passive entry | Lock request with contact/proximity eligible | True for that cycle | 006 |
-| Passive entry | No driving/buttons; contact true and distance <=5.0 m | False | 003 |
+| Passive entry | No driving/buttons; contact true and distance <=CDL_KeyProximity_m | False | 003 |
 | Contact absent | Contact false at distances below/at/above threshold | No passive transition | 003, 001 |
 | Threshold boundary | Use single values immediately below, equal to, and immediately above 5.0 m | Eligible, eligible, ineligible when contact=true | 003, 006 |
+| Configurable proximity | Override the shared parameter to 2 and 8 m; test single values below/at/above each boundary with and without contact; relock before each case | Inclusive configured boundary; contact required; default restored after simulation | 003, 006 |
 | Request freshness | One true button message, then no message | Request=true then false | Queued adapter assumption |
 | False payload | Receive a false Boolean message | No active request | Button interface contract |
 
