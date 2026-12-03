@@ -15,4 +15,4 @@ Test = [
 
 [simulink]
 cache-folder = "cache"
-codegen-folder = "cache"
+codegen-folder = "codegen"
